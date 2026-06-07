@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinzz Digital Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+background:linear-gradient(rgba(8,8,20,.72),rgba(10,10,25,.82)),url('https://img2.pixhost.to/images/8474/735780146_alip-1780825834169.jpg');
+background-size:cover;background-position:center;background-attachment:fixed;
+color:#fff;overflow-x:hidden;
+}
+.container{max-width:1200px;margin:auto;padding:20px}
+.hero,.card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(16px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:24px;
+box-shadow:0 8px 30px rgba(0,0,0,.3);
+}
+.hero{text-align:center;padding:30px;margin-top:20px}
+.profile{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.3)}
+.hero h1{margin-top:15px}
+.status{color:#8fff8f;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.stat,.price,.linkbtn{
+background:rgba(255,255,255,.08);
+padding:14px;border-radius:16px
+}
+.stat{text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{padding:20px;margin:15px 0}
+.price{display:flex;justify-content:space-between;margin:8px 0}
+.links a,.order{
+display:block;text-decoration:none;color:white;
+padding:15px;border-radius:16px;margin:10px 0;
+background:rgba(255,255,255,.12)
+}
+.qris{width:100%;border-radius:16px}
+details{margin:10px 0;background:rgba(255,255,255,.08);padding:12px;border-radius:12px}
+.music{position:fixed;right:15px;bottom:15px;padding:12px 16px;border:none;border-radius:14px}
+@media(max-width:700px){.grid,.stats{grid-template-columns:1fr}}
+
+.buybtn{display:block;width:100%;margin-top:8px;padding:10px;border:none;border-radius:12px;background:#35c759;color:#fff;font-weight:bold;cursor:pointer}
+#paymentModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);z-index:9999;justify-content:center;align-items:center}
+.modal-content{background:rgba(255,255,255,.08);backdrop-filter:blur(16px);padding:20px;border-radius:20px;text-align:center;width:90%;max-width:360px;border:1px solid rgba(255,255,255,.15)}
+.modal-content img{width:100%;border-radius:16px;margin:10px 0}
+.closebtn{background:#d33;color:#fff;padding:10px 15px;border:none;border-radius:10px}
+#promoBox{margin:15px 0;padding:15px;border-radius:18px;background:rgba(255,215,0,.15);border:1px solid gold;text-align:center;font-weight:bold}
+
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+<img src="https://img2.pixhost.to/images/8474/735780017_alip-1780825810263.jpg" class="profile">
+<h1>𝗠𝘆 𝗩𝗶𝗻𝘇𝘇 𝗦𝘁𝗼𝗿𝗲 🍀</h1>
+<p>› ׁ 𝗏𝗂𝗇𝗓𝗓 - 𝖺𝗂 𝗆𝗎𝗅𝗍𝗂𝖽𝖾𝗏𝗂𝖼𝖾 🍀</p>
+<div class="status">🟢 Online 24 Jam</div>
+</div>
+
+<div id="promoBox">🔥 PROMO SPESIAL 🔥<br>Premium Permanent Rp32.000 → Rp28.000</div>
+
+<div class="stats">
+<div class="stat"><h3>1500+</h3><p>Customer</p></div>
+<div class="stat"><h3>250+</h3><p>Premium</p></div>
+<div class="stat"><h3>24/7</h3><p>Support</p></div>
+</div>
+
+<div class="grid">
+<div class="card">
+<h2>💎 Buy Premium</h2>
+<div class="price"><span>7 Hari</span><span>Rp7.000</span></div><button class="buybtn" onclick="bayar('Premium 7 Hari','7000')">Pilih Paket</button>
+<div class="price"><span>1 Bulan</span><span>Rp16.000</span></div><button class="buybtn" onclick="bayar('Premium 1 Bulan','16000')">Pilih Paket</button>
+<div class="price"><span>2 Bulan</span><span>Rp25.000</span></div><button class="buybtn" onclick="bayar('Premium 2 Bulan','25000')">Pilih Paket</button>
+<div class="price"><span>3 Bulan</span><span>Rp28.000</span></div><button class="buybtn" onclick="bayar('Premium 3 Bulan','28000')">Pilih Paket</button>
+<div class="price"><span>Permanent</span><span>Rp32.000</span></div><button class="buybtn" onclick="bayar('Premium Permanent','32000')">Pilih Paket</button>
+</div>
+
+<div class="card">
+<h2>🤖 Sewa Bot</h2>
+<div class="price"><span>7 Hari</span><span>Rp10.000</span></div><button class="buybtn" onclick="bayar('Sewa Bot 7 Hari','10000')">Pilih Paket</button>
+<div class="price"><span>1 Bulan</span><span>Rp20.000</span></div><button class="buybtn" onclick="bayar('Sewa Bot 1 Bulan','20000')">Pilih Paket</button>
+<div class="price"><span>2 Bulan</span><span>Rp30.000</span></div><button class="buybtn" onclick="bayar('Sewa Bot 2 Bulan','30000')">Pilih Paket</button>
+<div class="price"><span>3 Bulan</span><span>Rp40.000</span></div><button class="buybtn" onclick="bayar('Sewa Bot 3 Bulan','40000')">Pilih Paket</button>
+<div class="price"><span>Permanent</span><span>Rp50.000</span></div><button class="buybtn" onclick="bayar('Sewa Bot Permanent','50000')">Pilih Paket</button>
+</div>
+</div>
+
+<div class="card links">
+<h2>🔗 Quick Links</h2>
+<a href="https://whatsapp.com/channel/0029Vb7ip1S3GJP1TXbjBr1r">📢 Saluran WhatsApp</a>
+<a href="https://wa.me/62882020706799">👨‍💻 WhatsApp Developer</a>
+<a href="https://chat.whatsapp.com/H4hdo0PNBP1COECjCaRwnk">🍀 Grup Bot WhatsApp</a>
+</div>
+
+<div class="card">
+<h2>💳 QRIS Payment</h2>
+<img src="https://files.catbox.moe/cuirow.jpg" class="qris">
+<a class="order" href="https://wa.me/62882020706799">🛒 Saya Sudah Bayar</a>
+</div>
+
+
+<div class="card">
+<h2>🌟 Benefit Premium</h2>
+<ul style="padding-left:20px;line-height:1.9">
+<li>✅ Akses Bot 24 Jam</li>
+<li>✅ Fitur AI MultiDevice</li>
+<li>✅ Prioritas Update Fitur</li>
+<li>✅ Anti Delay & Fast Response</li>
+<li>✅ Support Developer</li>
+<li>✅ Free Join Grup Premium</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>🤖 Benefit Sewa Bot</h2>
+<ul style="padding-left:20px;line-height:1.9">
+<li>✅ Bot Online 24/7</li>
+<li>✅ Cocok untuk Jualan & Grup</li>
+<li>✅ Bisa Tambah Admin</li>
+<li>✅ Anti Ribet Tinggal Pakai</li>
+<li>✅ Maintenance Ditanggung Owner</li>
+<li>✅ Update Script Berkala</li>
+</ul>
+</div>
+
+
+<div class="card">
+<h2>🖥️ Panel Pterodactyl</h2>
+<p>Klik tombol di bawah untuk melihat daftar harga panel.</p>
+<button class="buybtn" onclick="togglePanelList()">📋 Lihat List Panel</button>
+
+<div id="panelList" style="display:none;margin-top:15px;">
+<div class="price"><span>Panel 3GB</span><span>Rp3.000</span></div><button class="buybtn" onclick="bayar('Panel Pterodactyl 3GB','3000')">Pilih Paket</button>
+<div class="price"><span>Panel 4GB</span><span>Rp4.000</span></div><button class="buybtn" onclick="bayar('Panel Pterodactyl 4GB','4000')">Pilih Paket</button>
+<div class="price"><span>Panel 5GB</span><span>Rp5.000</span></div><button class="buybtn" onclick="bayar('Panel Pterodactyl 5GB','5000')">Pilih Paket</button>
+<div class="price"><span>Panel 6GB</span><span>Rp6.000</span></div><button class="buybtn" onclick="bayar('Panel Pterodactyl 6GB','6000')">Pilih Paket</button>
+<div class="price"><span>Panel 7GB</span><span>Rp7.000</span></div><button class="buybtn" onclick="bayar('Panel Pterodactyl 7GB','7000')">Pilih Paket</button>
+<div class="price"><span>Panel 8GB</span><span>Rp8.000</span></div><button class="buybtn" onclick="bayar('Panel Pterodactyl 8GB','8000')">Pilih Paket</button>
+<div class="price"><span>Panel 9GB</span><span>Rp9.000</span></div><button class="buybtn" onclick="bayar('Panel Pterodactyl 9GB','9000')">Pilih Paket</button>
+<div class="price"><span>Panel 10GB</span><span>Rp10.000</span></div><button class="buybtn" onclick="bayar('Panel Pterodactyl 10GB','10000')">Pilih Paket</button>
+<div class="price"><span>Unlimited</span><span>Rp12.000</span></div><button class="buybtn" onclick="bayar('Panel Pterodactyl Unlimited','12000')">Pilih Paket</button>
+</div>
+</div>
+
+<div class="card">
+<h2>👑 PT / Admin Vinzzx Digital Store</h2>
+<p>Tekan tombol untuk melihat daftar harga.</p>
+<button class="buybtn" onclick="toggleAdminList()">💼 Lihat List PT/Admin</button>
+
+<div id="adminList" style="display:none;margin-top:15px;">
+<div class="price"><span>PT Panel</span><span>Rp15.000</span></div><button class="buybtn" onclick="bayar('PT Panel','15000')">Pilih Paket</button>
+<div class="price"><span>Admin Panel</span><span>Rp20.000</span></div><button class="buybtn" onclick="bayar('Admin Panel','20000')">Pilih Paket</button>
+<div class="price"><span>Reseller Panel</span><span>Rp25.000</span></div><button class="buybtn" onclick="bayar('Reseller Panel','25000')">Pilih Paket</button>
+<div class="price"><span>Owner Panel</span><span>Rp35.000</span></div><button class="buybtn" onclick="bayar('Owner Panel','35000')">Pilih Paket</button>
+</div>
+</div>
+
+<div class="card">
+<h2>⚙️ Pengaturan Website</h2>
+<p>Ubah promo langsung dari browser.</p>
+<input id="promoInput" style="width:100%;padding:12px;border-radius:12px;border:none;margin-top:10px" placeholder="Tulis promo baru...">
+<button class="buybtn" onclick="savePromo()">Simpan Promo</button>
+</div>
+
+<div class="card">
+<h2>❓ FAQ</h2>
+<details><summary>Cara Order?</summary><p>Scan QRIS lalu kirim bukti pembayaran ke developer.</p></details>
+<details><summary>Bot Online?</summary><p>Ya, bot aktif 24 jam.</p></details>
+<details><summary>Premium Permanen?</summary><p>Ya, sesuai ketentuan yang kamu tetapkan.</p></details>
+</div>
+
+</div>
+<audio id="bgm" src="https://d.uguu.se/FsiHOMQc.mp3" loop></audio>
+<button class="music" onclick="toggleMusic()">🎵 Music</button>
+<script>
+function toggleMusic(){
+const a=document.getElementById('bgm');
+if(a.paused){a.play()}else{a.pause()}
+}
+</script>
+
+<div id="paymentModal">
+<div class="modal-content">
+<h2>💳 Pembayaran</h2>
+<p id="paketDipilih"></p>
+<img src="https://files.catbox.moe/cuirow.jpg">
+<a id="waBayar" class="order">🛒 Saya Sudah Bayar</a><br>
+<button class="closebtn" onclick="tutupModal()">Tutup</button>
+</div>
+</div>
+<script>
+function bayar(paket,harga){
+document.getElementById('paymentModal').style.display='flex';
+document.getElementById('paketDipilih').innerHTML='Paket : <b>'+paket+'</b><br>Total : <b>Rp'+harga+'</b>';
+document.getElementById('waBayar').href='https://wa.me/62882020706799?text=Halo Admin,%0ASaya sudah bayar.%0APaket : '+paket+'%0ATotal : Rp'+harga;
+}
+function tutupModal(){
+document.getElementById('paymentModal').style.display='none';
+}
+</script>
+
+
+<script>
+function savePromo(){
+ let v=document.getElementById('promoInput').value;
+ if(v.trim()!=''){
+   document.getElementById('promoBox').innerHTML=v;
+   localStorage.setItem('promoStoreCustom',v);
+   alert('Promo berhasil diperbarui!');
+ }
+}
+window.addEventListener('load',()=>{
+ let p=localStorage.getItem('promoStoreCustom');
+ if(p){document.getElementById('promoBox').innerHTML=p;}
+});
+</script>
+
+
+<script>
+function togglePanelList(){
+ let x=document.getElementById('panelList');
+ x.style.display=(x.style.display==='none'||x.style.display==='')?'block':'none';
+}
+function toggleAdminList(){
+ let x=document.getElementById('adminList');
+ x.style.display=(x.style.display==='none'||x.style.display==='')?'block':'none';
+}
+</script>
+
+</body>
+</html>
